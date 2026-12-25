@@ -1306,6 +1306,16 @@ trichotomy, Lob) and the potential-set non-closure stand and are consistent with
 argument run in PA. The stones picture (positions and weights) is Beurling-blind; the proofs' input is how each
 prime acts on Z (Fermat, digits, Frobenius, product formula).
 
+## 2026-12-25, later: their Lean proof replayed here (lean_replay/)
+Asked to use what they provide to prove RH ourselves. Replayed OpenAI's Lean proof on this machine: commit 25d68c07, Lean
+v4.34.1, Mathlib d13f23b7 (prebuilt cache); import closure 1082 modules (Lean + Mathlib only), static scan clean; build
+1082/1082, 0 errors, 17m37s on 4 cores; Check.lean: their theorem : RiemannHypothesis (Mathlib's own definition), axioms
+propext, Classical.choice, Quot.sound for RH, GRH, ERH; leanchecker --fresh (everything imported, Mathlib included) exit 0
+in 34m24s. Assessment of the "leg up" premise (note section 8): analysis is ~5% of the OpenAI manuscript (the criterion),
+was never the obstacle, and our Green-energy formulation is Beurling-blind; Alpoge's proof is the analytic (automorphic)
+route, and its multiplicity-one base step (Weil positivity on particular test functions via a determinant) is where our
+Weil-window tools meet a working proof.
+
 ## Not to drift into
 Refitting the decay constant; more grids; more supports for the tail law (the a = 1.75 and 2.0 supports were run on
 explicit request for the fiction's check; they are the last). The data are sufficient; the gap is analytic.

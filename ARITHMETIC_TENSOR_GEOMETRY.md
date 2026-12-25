@@ -1,7 +1,7 @@
 # Arithmetic tensor geometry, and how close this program came
 
 2026-12-25. On the request "look up arithmetic tensor geometry, how close were we to this". Every source is from
-November–December 2026 and is listed in Section 7 with what was read. Script `rh_tensor_geometry_check.py`
+November–December 2026 and is listed in Section 9 with what was read. Script `rh_tensor_geometry_check.py`
 (data `data/tensor_geometry_check.json`) runs the two checks of Section 4.5. Labels: **[source]** stated in the cited
 manuscript; **[reported]** stated by a third party about a check; **[derived]** proved here; **[finite]** computed here
 on a finite range. The manuscripts below were read in their introductions, outlines and main statements; their proofs
@@ -235,7 +235,44 @@ and never over ℤ; the potential sets satisfy ∩_a 𝒫(a) = {ν_ζ} exactly u
   In the coda's terms, the border was not crossed by placing more stones. It was crossed by a law that every stone obeys
   and that the picture never wrote down.
 
-## 7. Sources
+## 7. Their Lean proof, replayed on this machine
+
+On 2026-12-25 we compiled and checked OpenAI's Lean proof of RH here; the kit is `lean_replay/` (README, script,
+closure list, check file, outputs). The proof is theirs; the check is ours.
+
+| Check | Result |
+|---|---|
+| Release commit | openai/math `25d68c071b4859f800ddbe07a3d51f37830104d2` |
+| Toolchain and library | Lean v4.34.1; Mathlib `d13f23b7` as their manifest pins, from Mathlib's prebuilt cache |
+| What the proof needs | the import closure of `OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures`: 1082 modules, about 200,000 lines, importing only Lean and Mathlib |
+| Static scan | no sorry, admit, axiom, native_decide, implemented_by, extern, unsafe, ofReduceBool, run_cmd, initialize, #eval, IO.Process, IO.FS, addDecl, csimp or skipKernelTC in any of the 1082 files |
+| Build | 1082 of 1082 modules, 0 errors, 17 min 37 s on 4 cores; the kernel checks every declaration as it is added |
+| Statement | `theorem our_check_RH : RiemannHypothesis := OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis` compiles, so their theorem has exactly the type of Mathlib's own `RiemannHypothesis` |
+| Axioms | RH, GRH and ERH each depend only on propext, Classical.choice, Quot.sound |
+| Kernel replay of everything imported, from scratch | `leanchecker --fresh` on the RH module re-added every declaration of the module and of all its imports, Mathlib included, through Lean's kernel: exit status 0, 34 min 24 s |
+
+This is a formal fact about Lean, Mathlib and the three standard axioms: they accept a proof of Mathlib's statement of
+RH. It relies on Lean's kernel and on Mathlib's definition of `riemannZeta`, and says nothing about whether anyone
+understands the argument.
+
+## 8. Where analysis sits in the two proofs
+
+* **In OpenAI's proof, analysis is the criterion and little else.** By size of the LaTeX source, the section that turns an
+  off-line zero into a persistent prime excess (explicit formula, Gaussian smoothing, Chebotarev) is about 5% of the
+  manuscript. The tensor functionals and product formula, the multiplicity at the auxiliary prime and the digit
+  construction are the other 95%.
+* **Analysis was never the obstacle.** The criterion is the kind of equivalence our program also had in many forms. What
+  neither analysis of the primes' positions nor our Green energy can supply is the decisive inequality: our own Beurling
+  filter shows that any argument using only the primes' positions and weights would also prove statements that are false
+  for Beurling's generalized primes. The Möbius Green energy is such an argument's raw material, so by itself it cannot
+  carry the decisive step.
+* **The analytic route exists, and it is automorphic.** Alpöge's proof with Claude is the analytic one: theta lifts, the
+  Weil explicit formula, trace formulas. Its analysis brings in the additive structure of ℤ through quadratic forms and
+  theta functions, which the multiplicative analysis of our program never had. Its base step, positivity of the Weil
+  functional on particular test functions proved by a determinant and read as Stepanov with multiplicity one, is the one
+  place where our Weil-window tools meet a working proof.
+
+## 9. Sources
 
 Read directly (raw files or pages fetched in this session):
 OpenAI mathematics release, README, CONTENTS (families 003, 379, 382–385), history, and `lean/docs/003.md`, `382.md`,
