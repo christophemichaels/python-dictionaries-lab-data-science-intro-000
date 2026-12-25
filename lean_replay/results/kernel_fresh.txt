@@ -1,0 +1,7 @@
+command: lake env leanchecker --fresh OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
+start 2026-12-25T22:19:51Z, end 2026-12-25T22:54:15Z
+
+real	34m24.169s
+user	34m9.545s
+sys	0m11.693s
+KERNEL_EXIT 0

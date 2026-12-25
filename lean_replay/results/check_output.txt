@@ -1,0 +1,17 @@
+def RiemannHypothesis : Prop :=
+∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → s.re = 1 / 2
+'our_check_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.NumberTheory.GRH.generalized_riemann_hypothesis : ∀ (q : ℕ) [inst : NeZero q] (χ : DirichletCharacter ℂ q),
+  χ.IsPrimitive →
+    ∀ (s : ℂ), DirichletCharacter.LFunction χ s = 0 → s ∉ Int.cast '' OAI.NumberTheory.GRH.trivialZeros χ → s.re = 1 / 2
+'OAI.NumberTheory.GRH.generalized_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+OAI.NumberTheory.ERH.extended_riemann_hypothesis : ∀ (K : Type u_1) [inst : Field K] [inst_1 : NumberField K],
+  OAI.NumberTheory.ERH.ExtendedRiemannHypothesis K
+'OAI.NumberTheory.ERH.extended_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m5.730s
+user	0m4.138s
+sys	0m1.610s
