@@ -1285,6 +1285,22 @@ finite Gram bound utilization 0.17-0.57; quantum: 80 cases, Wilson coverage 75/8
 Weyl phases cos/sin theta reproduced, orders identical, shift invariance, QFT characters match; hardware pending (no
 account; fake_brisbane ISA batch). Deliverables: README, REPORT, RETURN_SUMMARY, CSV/JSON, 20 plots, QPY, archive.
 
+## 2026-12-25: arithmetic tensor geometry and how close we came (ARITHMETIC_TENSOR_GEOMETRY.md)
+Looked up arithmetic tensor geometry (OpenAI release: Euclidean tensor geometry 24 Nov, ATG and adelic comparison 11 Dec
+2026). ATG: placed tensors, spectral functionals from Strassen's asymptotic spectrum, shared index = half-perimeter of the
+convex hull x log d, two-error stability (Euclidean-small plus divisible by 2^q), product formula for tensors. The claimed
+ERH/RH proof (11 Dec) is Stepanov-Bombieri over Z: one Vandermonde determinant divisible by every p <= M by Fermat
+(multiplicity one = Mertens), multiplicity m = q^u ~ X^(1/2-delta) from Frobenius at an auxiliary prime q, a rank-type
+tensor invariant in place of f != 0, criterion = persistent excess of a weighted prime sum on dilated bands (fundamental
+domains of x q^Z). Alpoge-Claude (Nov 2026): also a Stepanov descendant, multiplicity from theta-lift chains of length
+sqrt(X). Lean: comparator statement uses Mathlib's RiemannHypothesis with standard axioms; replays reported by Rubinstein
+(six kernels) and Sutherland; no peer review concluded; nothing replayed here. Inventory: same criterion type, windows,
+circle R+/q^Z (our GLOBAL_CLOSURE fold), products over primes, 2-adic register beside the Green metric; absent and
+load-bearing: Fermat/Frobenius, product formula as inequality, multiplicity, rank-type invariants, auxiliary object.
+RH_ROUTES route 61 (29 Sep) had Bombieri-Stepanov at [C] for the missing Frobenius. Checks (rh_tensor_geometry_check.py):
+Vandermonde toy exact to M = 1e5; window identity to 7e-13, our energy P(X) bounds their linear excess by
+Cauchy-Schwarz at the X^(-1/2) scale (ratio <= 0.547, X = 2^3..2^22).
+
 ## Not to drift into
 Refitting the decay constant; more grids; more supports for the tail law (the a = 1.75 and 2.0 supports were run on
 explicit request for the fiction's check; they are the last). The data are sufficient; the gap is analytic.
