@@ -1300,6 +1300,11 @@ load-bearing: Fermat/Frobenius, product formula as inequality, multiplicity, ran
 RH_ROUTES route 61 (29 Sep) had Bombieri-Stepanov at [C] for the missing Frobenius. Checks (rh_tensor_geometry_check.py):
 Vandermonde toy exact to M = 1e5; window identity to 7e-13, our energy P(X) bounds their linear excess by
 Cauchy-Schwarz at the X^(-1/2) scale (ratio <= 0.547, X = 2^3..2^22).
+Follow-up, circle and stones (Section 6 of the note): the proved logic (Sigma_1 inertness, RA witness, PA |- rho <-> Con(RA+rho),
+trichotomy, Lob) and the potential-set non-closure stand and are consistent with the proofs; the Michaels Conjecture
+(no proof in ZFC) is refuted if the proofs hold (gap: Lean's foundation is a bit stronger than ZFC); open: does the
+argument run in PA. The stones picture (positions and weights) is Beurling-blind; the proofs' input is how each
+prime acts on Z (Fermat, digits, Frobenius, product formula).
 
 ## Not to drift into
 Refitting the decay constant; more grids; more supports for the tail law (the a = 1.75 and 2.0 supports were run on

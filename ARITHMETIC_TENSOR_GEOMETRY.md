@@ -1,7 +1,7 @@
 # Arithmetic tensor geometry, and how close this program came
 
 2026-12-25. On the request "look up arithmetic tensor geometry, how close were we to this". Every source is from
-November–December 2026 and is listed in Section 6 with what was read. Script `rh_tensor_geometry_check.py`
+November–December 2026 and is listed in Section 7 with what was read. Script `rh_tensor_geometry_check.py`
 (data `data/tensor_geometry_check.json`) runs the two checks of Section 4.5. Labels: **[source]** stated in the cited
 manuscript; **[reported]** stated by a third party about a check; **[derived]** proved here; **[finite]** computed here
 on a finite range. The manuscripts below were read in their introductions, outlines and main statements; their proofs
@@ -196,7 +196,46 @@ claimed proof's step is to amplify the linear functional, which the quadratic on
 * **Not done here.** No Lean build or kernel check was run in this session, and the manuscripts' proofs were not
   checked line by line.
 
-## 6. Sources
+## 6. The circle and the stones in this light
+
+Our circle-and-stones idea has two layers in this repository, and the claimed proofs bear on them differently.
+
+**The logical layer** (RH_GODEL_THEOREM.tex, RESEARCH_GODEL_NOTE.tex). Stones are the instances of RH, each a finite
+computation provable in Robinson arithmetic; the circle is RH itself, a Π⁰₁ sentence.
+* **Unaffected, because they are theorems that do not depend on whether RH is true:** adding every true Σ⁰₁ fact to a
+  theory proves nothing new, Th(T + V) = Th(T); a counterexample would be a stone with an explicit witness;
+  PA ⊢ ρ ↔ Con(RA + ρ); the trichotomy; the Löb corollary. Both claimed proofs are consistent with them: neither
+  accumulates instances, and both are uniform arguments over all scales.
+* **Borne out in spirit:** the informal statement that a proof needs "a framework capable of explaining why the entire
+  pattern holds". Both proofs are such frameworks (Stepanov–Bombieri over ℤ, with tensor prices or with theta lifts).
+* **Refuted if the proofs are correct:** the Michaels Conjecture, that no proof lies within set theory, and its
+  consequences (independence of ZFC; the equivalence family, including subpower Möbius energy, unprovable in ZFC). The
+  trichotomy would land in its first case. The formal proofs use only propext, Quot.sound and Classical.choice. One
+  technical gap remains: Lean's foundation, with its universe hierarchy, is somewhat stronger than ZFC, and a Π⁰₁
+  sentence can in principle need such strength. For arguments of this kind nobody expects it to matter, and the written
+  proofs are ordinary mathematics.
+* **Open, and now concrete:** whether the arguments run inside Peano arithmetic. If they do, the theorem of
+  RH_GODEL_THEOREM.tex that assumes PA ⊬ ρ is vacuous; if they do not, that theorem says exactly what the principle beyond
+  PA must look like (unprovable in PA, not equivalent to any Σ⁰₁ sentence, proving Con(RA + ρ)).
+
+**The mathematical layer** (THE_HORN.md, THE_OTHER_END.md, FUNCTION_FIELD_CONE.md, atlas_potential_set.tex). Stones are
+the prime powers at log n on the prime line; rings are the zeros; the cone closes over a curve at half-width a = g log q
+and never over ℤ; the potential sets satisfy ∩_a 𝒫(a) = {ν_ζ} exactly under RH.
+* **Valid and consistent with the proofs:** the potential-set proposition says no finite support decides RH. Neither
+  proof uses one window: both run over every scale X → ∞, with multiplicity growing like √X. In THE_OTHER_END.md's terms
+  they run the forward direction (an off-line zero forces a persistent excess on the stones, Section 3, step 4) and then
+  show that the stones cannot carry that excess.
+* **The circle survives as bookkeeping:** their bands are fundamental domains of ℝ₊^*/q^ℤ, one turn per base-q digit.
+  The horn of rings, the zeros drawn as circles, plays no role in either proof.
+* **Where the picture stops:** it records the stones' positions and weights, log n and Λ(n). Our own Beurling filter
+  (RH_ROUTES.md, filter 2) says that data alone cannot prove RH, since Beurling generalized primes share it while the
+  analogue of RH fails for them. The claimed proofs take their decisive input from what the picture leaves out, namely how
+  each stone acts on the integers: Fermat's congruence a^p ≡ a (mod p), base-q digits with Frobenius at q, Frobenius
+  classes in Galois groups, determinants of actual integers, and the product formula that makes divisibility cost size.
+  In the coda's terms, the border was not crossed by placing more stones. It was crossed by a law that every stone obeys
+  and that the picture never wrote down.
+
+## 7. Sources
 
 Read directly (raw files or pages fetched in this session):
 OpenAI mathematics release, README, CONTENTS (families 003, 379, 382–385), history, and `lean/docs/003.md`, `382.md`,
