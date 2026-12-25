@@ -16,9 +16,9 @@ functions*, 11 December 2026). The proof is theirs; this directory is only the m
 | Build | all 1082 compiled, 0 errors; 17 min 37 s wall, 59 CPU-minutes on 4 cores. Lean's kernel checks every declaration as it is added |
 | Statement | `Check.lean` compiles `theorem our_check_RH : RiemannHypothesis := OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis`, so their theorem has exactly the type of Mathlib's own `RiemannHypothesis`: ∀ s, riemannZeta s = 0 → (¬∃ n, s = −2(n+1)) → s ≠ 1 → s.re = 1/2 |
 | Axioms | RH, GRH and ERH each depend only on `propext`, `Classical.choice`, `Quot.sound` |
-| Kernel replay from scratch | `leanchecker --fresh` on the RH module re-added every declaration of the module and of everything it imports, Mathlib included, through Lean's kernel: exit status 0 in 34 min 24 s (`results/kernel_fresh.log`) |
+| Kernel replay from scratch | `leanchecker --fresh` on the RH module re-added every declaration of the module and of everything it imports, Mathlib included, through Lean's kernel: exit status 0 in 34 min 24 s (`results/kernel_fresh.txt`) |
 
-The outputs are in `results/`. The same checks, at a larger scale and with six independent kernels, were reported by
+The outputs are in `results/` (`build_summary.txt`, `check_output.txt`, `kernel_fresh.txt`). The same checks, at a larger scale and with six independent kernels, were reported by
 M. Rubinstein on 12 December 2026 (https://mrubinst.github.io/openai-erh-lean-check/).
 
 ## What this does and does not establish
