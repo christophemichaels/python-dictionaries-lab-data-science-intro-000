@@ -1,0 +1,48 @@
+== A1. G(x) = sum Lambda(n)(x/n - 1) - x log x + (1+gamma) x  (Alpoge-Claude, zeta guide I.1) ==
+   sum_rho 1/(rho(1-rho)) over 1000 zeros: 0.044752262, + tail ~1.44e-03 = 0.046191995;  2 + gamma - log 4 pi = 0.046191418
+   x =    10000: G =     1.7493 (guide    1.749);  log 2pi + sum over 1000 zeros =     1.7489 (tail <~ 0.144);  |G - log 2pi| =   0.089 <= 0.0462 sqrt(x) =   4.62
+   x =   100000: G =     3.6715 (guide    3.671);  log 2pi + sum over 1000 zeros =     3.6729 (tail <~ 0.455);  |G - log 2pi| =   1.834 <= 0.0462 sqrt(x) =  14.61
+   x =  1000000: G =    11.0404 (guide   11.040);  log 2pi + sum over 1000 zeros =    11.0362 (tail <~ 1.440);  |G - log 2pi| =   9.203 <= 0.0462 sqrt(x) =  46.19
+   x =  2000000: G =   -12.2678 (guide  -12.268);  log 2pi + sum over 1000 zeros =   -12.2807 (tail <~ 2.036);  |G - log 2pi| =  14.106 <= 0.0462 sqrt(x) =  65.32
+   (173.9 s)
+== A2. lemniscate numbers A_n = sl^(n)(0): exponents at inert primes vs n p/(p^2-1)  (zeta guide I.3) ==
+   A_1, A_5, ..., A_17 as listed: True;  A_n = 0 unless n = 1 mod 4: True
+   v_p(A_n) >= n p/(p^2-1) - 1 for inert p in [3, 7, 11, 19, 23, 31], n <= 201: True;  max excess over n p/(p^2-1): 3: 1.625, 7: 0.938, 11: 0.808, 19: 0.825, 23: 1.646, 31: 0.930
+   split primes [5, 13, 17, 29] dividing some A_n (n <= 201): 5: none, 13: none, 17: none, 29: none;  157 | A_101: True
+   n =  17: v_3 =   6 (3n/8 =    6.4), v_7 =   2 (7n/48 =   2.5), v_11 =   1 (11n/120 =   1.6), v_5 = 0, v_13 = 0
+   n =  49: v_3 =  19 (3n/8 =   18.4), v_7 =   7 (7n/48 =   7.1), v_11 =   4 (11n/120 =   4.5), v_5 = 0, v_13 = 0
+   n = 101: v_3 =  37 (3n/8 =   37.9), v_7 =  14 (7n/48 =  14.7), v_11 =   9 (11n/120 =   9.3), v_5 = 0, v_13 = 0
+   n = 201: v_3 =  75 (3n/8 =   75.4), v_7 =  29 (7n/48 =  29.3), v_11 =  18 (11n/120 =  18.4), v_5 = 0, v_13 = 0
+   (0.0 s)
+== A3. the table (zeta guide I.5, (I.27)): q = 3, d = 23, N = 16, x = 1000, b = 10, a = 10^4 ==
+   L(1, chi_23) sqrt(23)/pi = 3.000000000000 (class number 3);  L'/L(1, chi_23) = -0.422120948 (partial sums to 2e6: -0.422121)
+   L'/L(1, chi_23) = -0.422120948;  <log w> = -2.333443;  M = 95444.464
+   distinguished cell (1,[1]): P = 95461.616, P - M =    17.152  (distinguished part -3216.053, large-scale cells 3233.205)
+   distinguished cell (1,[3]): P = 95812.672, P - M =   368.208  (distinguished part   807.557, large-scale cells -439.348)
+   distinguished cell (1,[5]): P = 95315.209, P - M =  -129.255  (distinguished part  -352.715, large-scale cells 223.461)
+   distinguished cell (1,[7]): P = 95239.811, P - M =  -204.653  (distinguished part  1237.136, large-scale cells -1441.789)
+   mean excess over the four translates = 12.863;  its split: distinguished -381.019, large-scale 393.882
+   L'/L(1, chi_3) = 0.368281616, L'/L(1, chi_3 chi_23) = 0.056522659;  guide-style split of the mean: distinguished (delta b/2) R_q,d(x) = 8.680, large-scale cells = 4.183
+   guide: P = 95461.616, M = 95444.464, excesses 17.152, 368.21, -129.25, -204.65, mean 12.86 = 8.68 + 4.18
+   (2.1 s)
+== B1. label ranks (OpenAI outline, table label-ranks): rows (u, v, b), u < q^m, v, b < q ==
+   q = 2, m = 1: c = v gives ranks (2, 4, 4);  c = (v-b) mod q gives (2, 4, 8);  as stated: True
+   q = 2, m = 2: c = v gives ranks (4, 8, 8);  c = (v-b) mod q gives (4, 8, 16);  as stated: True
+   q = 3, m = 1: c = v gives ranks (3, 9, 9);  c = (v-b) mod q gives (3, 9, 27);  as stated: True
+   q = 3, m = 2: c = v gives ranks (9, 27, 27);  c = (v-b) mod q gives (9, 27, 81);  as stated: True
+   q = 5, m = 1: c = v gives ranks (5, 25, 25);  c = (v-b) mod q gives (5, 25, 125);  as stated: True
+== B2. the digit power: m a power of q, b^m = b mod q, so q^m (v - b^m) = q^m ((v - b) mod q) mod q^{m+1} ==
+   q = 2, m = 2: True, q = 2, m = 4: True, q = 3, m = 3: True, q = 3, m = 9: True, q = 5, m = 5: True, q = 5, m = 25: True, q = 7, m = 7: True, q = 7, m = 49: True
+== B3. Dwork: ord_p [z^j] exp(pi(z - z^p)) >= j (p-1)/p^2 = j d_p, pi^(p-1) = -p  (OpenAI outline, 'Multiplicity at a prime') ==
+   p =  2: min_j (ord - j d_p) =  0.7500 at j =   1 (>= 0: True);  min ord/j over j in [200, 400] = 0.25391 vs d_p = 0.25000
+   p =  3: min_j (ord - j d_p) =  0.2778 at j =   1 (>= 0: True);  min ord/j over j in [200, 400] = 0.22428 vs d_p = 0.22222
+   p =  5: min_j (ord - j d_p) =  0.0900 at j =   1 (>= 0: True);  min ord/j over j in [200, 400] = 0.16200 vs d_p = 0.16000
+   p =  7: min_j (ord - j d_p) =  0.0442 at j =   1 (>= 0: True);  min ord/j over j in [200, 400] = 0.12293 vs d_p = 0.12245
+   p = 11: min_j (ord - j d_p) =  0.0174 at j =   1 (>= 0: True);  min ord/j over j in [200, 400] = 0.08347 vs d_p = 0.08264
+   p = 13: min_j (ord - j d_p) =  0.0123 at j =   1 (>= 0: True);  min ord/j over j in [200, 400] = 0.07150 vs d_p = 0.07101
+   (1.1 s)
+wrote data/two_engines_check.json
+
+real	2m57.182s
+user	2m57.254s
+sys	0m0.088s

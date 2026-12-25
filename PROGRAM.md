@@ -1316,6 +1316,16 @@ was never the obstacle, and our Green-energy formulation is Beurling-blind; Alpo
 route, and its multiplicity-one base step (Weil positivity on particular test functions via a determinant) is where our
 Weil-window tools meet a working proof.
 
+## 2026-12-25, later: the two engines, side by side (TWO_ENGINES.md)
+Asked to rebuild both proofs, OpenAI's for Q and Alpoge-Claude's analytically, looking for shortcuts. Read OpenAI's ERH sections
+1-2 (the Q sketch), the zeta guide's Part I (the Alpoge-Claude proof for zeta), Alpoge's announcement, Liu's written proof (698 pp,
+Sernau's arrangement) and the quasi-RH paper (analytic, 7/8). Both proofs: Stepanov's divisibility <= size with multiplicity
+m ~ sqrt(X); analysis is a short classical criterion; the length is the arithmetic object (OpenAI: tensor functionals, elementary
+arithmetic; Alpoge-Claude: theta lifts, Galois cohomology, trace formula). Exact checks (rh_two_engines_check.py) reproduce the
+guide's G(x), lemniscate divisibility and table example (P, M, 12.863 = 8.680 + 4.183) and OpenAI's label ranks, digit power and
+Dwork weight d_p. Four open targets for a shorter analytic proof: T1 tensor functionals as convex analysis (OpenAI Q), T2 a lighter
+(M) giving 2/3, T3 improve 7/8 with Mobius tools, T4 Alpoge's early sign route (Weil positivity, our weil_window tools).
+
 ## Not to drift into
 Refitting the decay constant; more grids; more supports for the tail law (the a = 1.75 and 2.0 supports were run on
 explicit request for the fiction's check; they are the last). The data are sufficient; the gap is analytic.
